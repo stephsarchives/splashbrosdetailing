@@ -77,6 +77,12 @@ function buildLocalBusiness() {
       longitude: c.longitude,
     };
   }
+  if (c.city) {
+    // Mobile detailing covers Waterloo + nearby Jefferson County towns.
+    data.areaServed = [c.city, "Marshall", "Lake Mills", "Watertown", "Jefferson"].map(
+      (name) => ({ "@type": "City", name })
+    );
+  }
   return data;
 }
 

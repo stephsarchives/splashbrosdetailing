@@ -1,5 +1,6 @@
 import React from "react";
 import { Instagram } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 const scrollTo = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -14,8 +15,9 @@ export function Footer() {
               SPLASH <span className="text-primary">BROS</span>
             </h3>
             <p className="text-muted-foreground max-w-sm">
-              Premium mobile &amp; drop-off detailing for cars and boats. We bring
-              the showroom shine to your driveway — or you drop off, we handle the rest.
+              Premium mobile &amp; drop-off detailing for cars and boats, serving
+              Waterloo, WI and Jefferson County. We bring the showroom shine to your
+              driveway — or you drop off, we handle the rest.
             </p>
           </div>
 
@@ -31,9 +33,9 @@ export function Footer() {
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">Service Area</h4>
             <ul className="space-y-2 text-muted-foreground text-sm">
-              <li>Drop-Off: W8594 Dunneisen Lane</li>
-              <li>Mobile service available</li>
-              <li>Contact us to confirm your area</li>
+              <li>Drop-Off: {siteConfig.dropOffAddress}</li>
+              <li>{siteConfig.city}, {siteConfig.state} {siteConfig.postalCode}</li>
+              <li>Mobile service across Jefferson County</li>
             </ul>
           </div>
 

@@ -20,13 +20,12 @@ export const siteConfig = {
   // Drop-off location.
   dropOffAddress: "W8594 Dunneisen Lane",
 
-  // TODO: fill these in to power local SEO (Google "near me" results).
-  // Leave as "" if unknown — blanks are safely omitted, never faked.
-  city: "",
-  state: "", // 2-letter, e.g. "WI"
-  postalCode: "",
-  latitude: "", // e.g. "44.1234"
-  longitude: "", // e.g. "-88.1234"
+  // Powers local SEO (Google "near me" results).
+  city: "Waterloo",
+  state: "WI",
+  postalCode: "53594",
+  latitude: "43.1829",
+  longitude: "-88.9834",
 
   hours: {
     dropOff: "Mon–Fri, 9am–5pm",

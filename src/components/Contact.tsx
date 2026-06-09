@@ -80,7 +80,7 @@ export function Contact() {
           <span className="hidden sm:block text-white/20">|</span>
           <span className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-primary" />
-            Drop-Off: W8594 Dunneisen Lane
+            Drop-Off: {siteConfig.dropOffAddress}, {siteConfig.city}, {siteConfig.state} {siteConfig.postalCode}
           </span>
         </motion.div>
       </div>
