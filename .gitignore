@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+.dev-reviews.json
+*.local
+.env
+.DS_Store

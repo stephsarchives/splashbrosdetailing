@@ -1,0 +1,88 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, MapPin, Car } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const DROP_OFF_LINK = "https://cal.com/stephen-davis-tcn1d6/car-detailing-booking-drop-off";
+const MOBILE_LINK = "https://cal.com/stephen-davis-tcn1d6/mobile-booking";
+
+export function Contact() {
+  return (
+    <section id="contact" className="py-24 bg-card border-t border-white/5">
+      <div className="container mx-auto px-4 max-w-3xl text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-primary text-sm font-bold uppercase tracking-widest mb-3"
+        >
+          Ready to Book?
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4"
+        >
+          Get In <span className="text-primary">Touch</span>
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="text-muted-foreground text-lg mb-10"
+        >
+          Book online in minutes or reach out directly — we're happy to answer any questions before you commit.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+        >
+          <Button
+            size="lg"
+            className="rounded-none h-14 px-8 text-base font-bold uppercase tracking-wider"
+            onClick={() => window.open(DROP_OFF_LINK, "_blank")}
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            Book Drop-Off
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="rounded-none h-14 px-8 text-base font-bold uppercase tracking-wider"
+            onClick={() => window.open(MOBILE_LINK, "_blank")}
+          >
+            <Car className="w-4 h-4 mr-2" />
+            Book Mobile
+          </Button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted-foreground"
+        >
+          <a
+            href="tel:6029350547"
+            className="flex items-center gap-2 hover:text-primary transition-colors font-semibold"
+          >
+            <Phone className="w-4 h-4 text-primary" />
+            602-935-0547
+          </a>
+          <span className="hidden sm:block text-white/20">|</span>
+          <span className="flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-primary" />
+            Drop-Off: W8594 Dunneisen Lane
+          </span>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
