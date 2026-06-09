@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
@@ -8,7 +9,7 @@ export function Hero() {
       {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/hero.png"
+          src="/images/hero.webp"
           alt="Gleaming sports car professionally detailed"
           className="w-full h-full object-cover"
           fetchPriority="high"
@@ -48,12 +49,7 @@ export function Hero() {
             <Button
               size="lg"
               className="w-full sm:w-auto text-lg h-14 px-8 font-semibold rounded-none tracking-wide uppercase shadow-[0_0_20px_rgba(4,146,219,0.4)] hover:shadow-[0_0_30px_rgba(4,146,219,0.6)] transition-all"
-              onClick={() =>
-                window.open(
-                  "https://cal.com/stephen-davis-tcn1d6/car-detailing-booking-drop-off",
-                  "_blank"
-                )
-              }
+              onClick={() => window.open(siteConfig.booking.dropOff, "_blank")}
               data-testid="hero-book-btn"
             >
               Book Your Detail

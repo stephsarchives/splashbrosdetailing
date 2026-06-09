@@ -44,11 +44,28 @@ That's it. The site is live; `/api/reviews` runs as a serverless function.
 
 ## Things to personalize
 
-- **`index.html` structured data** — fill in your real city, state, ZIP and
-  map coordinates in the `application/ld+json` block, and update the canonical
-  / Open Graph URL to your real domain. This is what helps you rank in local
-  Google searches.
-- **Footer social links** — only Instagram is wired up; add Facebook/others or
-  remove them in `src/components/Footer.tsx`.
-- **Booking links** — Cal.com / Stripe URLs live in the section components
-  (`Hero`, `Pricing`, `BoatDetail`, `Contact`).
+Almost everything lives in one file: **`src/config/site.ts`**. Edit it and the
+whole site + SEO data updates.
+
+- **Local SEO (important)** — fill in `city`, `state`, `postalCode`, `latitude`,
+  and `longitude` in `src/config/site.ts`. These power the `LocalBusiness`
+  structured data that helps you rank in "near me" Google searches. Blank fields
+  are safely omitted (never faked), so add them when you can. Also set `url` to
+  your real domain, and update the same domain in `public/sitemap.xml`,
+  `public/robots.txt`, and the canonical/OG URLs in `index.html`.
+- **Phone, address, booking links, Instagram** — all in `src/config/site.ts`.
+
+## Photos
+
+- Gallery photos live in `src/assets/gallery/` as `.webp`. Drop new ones in and
+  run `node scripts/optimize-images.mjs` — they're auto-discovered, no code edit.
+- Featured-work photos are in `src/assets/featured/`.
+
+## Before / after slider (ready when you are)
+
+`src/components/BeforeAfter.tsx` is a finished, accessible comparison slider. We
+left it off the live page because there's no genuine "before" (dirty) photo yet —
+faking one would be dishonest. When you shoot a real pair (same spot, messy →
+detailed), drop the two images into `src/assets/featured/` and render
+`<BeforeAfter before={...} after={...} alt="..." />` in a new section. Usage notes
+are at the top of that file.

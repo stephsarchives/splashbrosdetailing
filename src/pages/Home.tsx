@@ -6,6 +6,7 @@ import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
 import { HowItWorks } from "@/components/HowItWorks";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { Gallery } from "@/components/Gallery";
 import { Pricing } from "@/components/Pricing";
 import { BoatDetail } from "@/components/BoatDetail";
@@ -14,6 +15,7 @@ import { FAQ } from "@/components/FAQ";
 import { Policy } from "@/components/Policy";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { siteConfig } from "@/config/site";
 
 const navLinks = [
   { label: "Services", id: "services" },
@@ -23,7 +25,7 @@ const navLinks = [
   { label: "Contact", id: "contact" },
 ];
 
-const BOOKING_LINK = "https://cal.com/stephen-davis-tcn1d6/car-detailing-booking-drop-off";
+const BOOKING_LINK = siteConfig.booking.dropOff;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -108,6 +110,7 @@ export default function Home() {
       <Services />
       <HowItWorks />
       <WhyChooseUs />
+      <FeaturedWork />
       <Gallery />
       <Pricing />
       <BoatDetail />

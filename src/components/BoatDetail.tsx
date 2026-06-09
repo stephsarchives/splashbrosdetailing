@@ -1,18 +1,25 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, Anchor } from "lucide-react";
+import { Check, Anchor, Sailboat, Ship, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { siteConfig } from "@/config/site";
 
-const BOAT_BOOKING_LINK = "https://cal.com/stephen-davis-tcn1d6/boat-detailing";
-const BOAT_DEPOSIT_LINK = "https://buy.stripe.com/cNi7sEgbLe0Q7015Py3oA00";
+const BOAT_BOOKING_LINK = siteConfig.booking.boat;
 
-const boatPackages = [
+const boatPackages: {
+  size: string;
+  length: string;
+  price: string;
+  icon: LucideIcon;
+  popular?: boolean;
+  features: string[];
+}[] = [
   {
     size: "Small",
     length: "Under 18 ft",
     price: "$200",
-    icon: "⛵",
+    icon: Sailboat,
     features: [
       "Full exterior hand wash",
       "Hull scrub & rinse",
@@ -25,7 +32,7 @@ const boatPackages = [
     size: "Mid-Size",
     length: "18 – 25 ft",
     price: "$350",
-    icon: "🚤",
+    icon: Ship,
     popular: true,
     features: [
       "Full exterior hand wash",
@@ -40,7 +47,7 @@ const boatPackages = [
     size: "Large",
     length: "25 ft & up",
     price: "$500",
-    icon: "🛥️",
+    icon: Anchor,
     features: [
       "Full exterior hand wash",
       "Hull scrub & rinse",
@@ -117,7 +124,9 @@ export function BoatDetail() {
                 )}
 
                 <CardHeader className="text-center pb-6 pt-10 border-b border-white/5">
-                  <div className="text-4xl mb-3">{pkg.icon}</div>
+                  <div className="mx-auto mb-4 w-14 h-14 flex items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/20">
+                    <pkg.icon className="w-7 h-7 text-primary" />
+                  </div>
                   <CardTitle className="text-2xl font-black uppercase tracking-wide">
                     {pkg.size}
                   </CardTitle>

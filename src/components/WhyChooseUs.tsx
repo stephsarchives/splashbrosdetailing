@@ -66,9 +66,11 @@ export function WhyChooseUs() {
           >
             <div className="aspect-square bg-card/30 relative flex items-center justify-center p-8">
               <div className="absolute inset-0 border-2 border-primary/20 translate-x-4 translate-y-4"></div>
-              <img 
-                src="/images/gallery-4.png" 
-                alt="Machine polishing" 
+              <img
+                src="/images/gallery-4.webp"
+                alt="Detailer machine-polishing a car to a deep gloss finish"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover relative z-10 filter grayscale hover:grayscale-0 transition-all duration-500"
               />
             </div>

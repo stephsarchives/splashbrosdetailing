@@ -171,6 +171,13 @@
   section[id] {
     scroll-margin-top: 5rem;
   }
+  /* Visible keyboard-focus indicator for custom interactive elements.
+     shadcn components define their own focus-visible ring (higher specificity)
+     so this acts as a baseline for everything else. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

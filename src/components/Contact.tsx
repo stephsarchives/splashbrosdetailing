@@ -2,9 +2,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Phone, MapPin, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 
-const DROP_OFF_LINK = "https://cal.com/stephen-davis-tcn1d6/car-detailing-booking-drop-off";
-const MOBILE_LINK = "https://cal.com/stephen-davis-tcn1d6/mobile-booking";
+const DROP_OFF_LINK = siteConfig.booking.dropOff;
+const MOBILE_LINK = siteConfig.booking.mobile;
 
 export function Contact() {
   return (

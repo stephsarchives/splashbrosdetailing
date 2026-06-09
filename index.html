@@ -52,38 +52,8 @@
       rel="stylesheet"
     />
 
-    <!-- Local business structured data (helps you show up in local Google results).
-         Update address locality/region/postal code + geo coordinates with your
-         real values — see README. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "AutoWash",
-        "name": "Splash Bros Detailing",
-        "image": "https://splashbrosdetailing.com/opengraph.jpg",
-        "url": "https://splashbrosdetailing.com/",
-        "telephone": "+1-602-935-0547",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "W8594 Dunneisen Lane"
-        },
-        "sameAs": ["https://www.instagram.com/splashbrosdetailco/"],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "07:00",
-            "closes": "17:00"
-          }
-        ],
-        "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Detailing" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Boat Detailing" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile Detailing" } }
-        ]
-      }
-    </script>
+    <!-- Structured data (LocalBusiness + FAQ) is injected at runtime from
+         src/components/StructuredData.tsx, driven by src/config/site.ts. -->
   </head>
   <body>
     <div id="root"></div>

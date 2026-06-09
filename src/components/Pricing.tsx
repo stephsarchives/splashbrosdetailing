@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Check, MapPin, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { siteConfig } from "@/config/site";
 
 const pricingPlans = [
   {
@@ -66,9 +67,9 @@ const pricingPlans = [
   },
 ];
 
-const DROP_OFF_LINK = "https://cal.com/stephen-davis-tcn1d6/car-detailing-booking-drop-off";
-const MOBILE_LINK = "https://cal.com/stephen-davis-tcn1d6/mobile-booking";
-const DROP_OFF_ADDRESS = "W8594 Dunneisen Lane";
+const DROP_OFF_LINK = siteConfig.booking.dropOff;
+const MOBILE_LINK = siteConfig.booking.mobile;
+const DROP_OFF_ADDRESS = siteConfig.dropOffAddress;
 
 export function Pricing() {
   const [serviceType, setServiceType] = useState<"dropoff" | "mobile">("dropoff");
