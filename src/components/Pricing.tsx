@@ -82,7 +82,7 @@ export function Pricing() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tight"
+            className="text-4xl md:text-5xl font-black mb-4 tracking-tight"
           >
             Clear <span className="text-primary">Pricing</span>
           </motion.h2>
@@ -109,13 +109,13 @@ export function Pricing() {
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-bold">
             Choose Your Service Type
           </p>
-          <div className="flex border border-white/10 overflow-hidden">
+          <div className="flex gap-1 p-1 rounded-full border border-border bg-muted">
             <button
               onClick={() => setServiceType("dropoff")}
-              className={`flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-all duration-200 ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-200 ${
                 serviceType === "dropoff"
-                  ? "bg-primary text-white"
-                  : "text-muted-foreground hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <MapPin className="w-4 h-4" />
@@ -123,10 +123,10 @@ export function Pricing() {
             </button>
             <button
               onClick={() => setServiceType("mobile")}
-              className={`flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider transition-all duration-200 ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-200 ${
                 serviceType === "mobile"
-                  ? "bg-primary text-white"
-                  : "text-muted-foreground hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Car className="w-4 h-4" />
@@ -140,16 +140,16 @@ export function Pricing() {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className={`text-sm px-5 py-2.5 border flex items-center gap-2 ${
+            className={`text-sm px-5 py-2.5 rounded-full border flex items-center gap-2 ${
               serviceType === "mobile"
                 ? "border-primary/30 bg-primary/10 text-primary"
-                : "border-white/10 bg-white/5 text-muted-foreground"
+                : "border-border bg-muted text-muted-foreground"
             }`}
           >
             {serviceType === "dropoff" ? (
               <>
                 <MapPin className="w-4 h-4 shrink-0" />
-                Drop your vehicle off at <span className="font-semibold text-white ml-1">{DROP_OFF_ADDRESS}</span>
+                Drop your vehicle off at <span className="font-semibold text-foreground ml-1">{DROP_OFF_ADDRESS}</span>
               </>
             ) : (
               <>
@@ -172,17 +172,19 @@ export function Pricing() {
               className="h-full"
             >
               <Card
-                className={`h-full flex flex-col rounded-none border-white/10 bg-card/40 backdrop-blur-sm relative ${
-                  plan.popular ? "border-primary shadow-[0_0_30px_rgba(4,146,219,0.15)]" : ""
+                className={`h-full flex flex-col rounded-2xl bg-card relative transition-all duration-300 ${
+                  plan.popular
+                    ? "border-primary border-2 shadow-xl shadow-primary/10"
+                    : "border-border shadow-sm hover:shadow-lg"
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 py-1 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-primary/30 whitespace-nowrap">
                     Most Popular — Best Value
                   </div>
                 )}
-                <CardHeader className="text-center pb-6 pt-10 border-b border-white/5">
-                  <CardTitle className="text-2xl font-bold uppercase tracking-wide text-muted-foreground">
+                <CardHeader className="text-center pb-6 pt-10 border-b border-border">
+                  <CardTitle className="text-xl font-bold uppercase tracking-wide text-muted-foreground">
                     {plan.name}
                   </CardTitle>
                   <div className="mt-4 mb-1">
@@ -209,21 +211,21 @@ export function Pricing() {
                     {plan.features.map((feature, i) => (
                       <li key={i} className="flex items-start text-sm">
                         <Check className="w-5 h-5 text-primary mr-3 shrink-0" />
-                        <span className="text-gray-300">{feature}</span>
+                        <span className="text-foreground/80">{feature}</span>
                       </li>
                     ))}
                   </ul>
 
                   {/* Vehicle Size Tiers */}
-                  <div className="border-t border-white/5 pt-4">
+                  <div className="border-t border-border pt-4">
                     <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold mb-3">
                       Pricing by Vehicle Size
                     </p>
                     <ul className="space-y-2">
                       {plan.sizes.map((size, i) => (
                         <li key={i} className="flex items-center justify-between text-sm">
-                          <span className="text-gray-400">{size.label}</span>
-                          <span className={`font-semibold ${i === 0 ? "text-primary" : "text-gray-300"}`}>
+                          <span className="text-muted-foreground">{size.label}</span>
+                          <span className={`font-semibold ${i === 0 ? "text-primary" : "text-foreground/80"}`}>
                             {i === 0
                               ? serviceType === "mobile" ? plan.mobilePrice : plan.basePrice
                               : size.note}
@@ -236,7 +238,7 @@ export function Pricing() {
 
                 <CardFooter>
                   <Button
-                    className="w-full rounded-none h-12 text-md font-bold uppercase tracking-wider"
+                    className="w-full rounded-full h-12 text-md font-bold uppercase tracking-wider"
                     variant={plan.popular ? "default" : "outline"}
                     onClick={() => window.open(serviceType === "mobile" ? MOBILE_LINK : DROP_OFF_LINK, "_blank")}
                     data-testid={`btn-book-${plan.name.toLowerCase().replace(/\s/g, "-")}`}

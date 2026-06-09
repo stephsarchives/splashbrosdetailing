@@ -62,14 +62,14 @@ const boatPackages: {
 
 export function BoatDetail() {
   return (
-    <section id="boats" className="py-24 bg-card border-y border-white/5">
+    <section id="boats" className="py-24 bg-muted/40">
       <div className="container mx-auto px-4">
         <div className="text-center mb-14">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 mb-5"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 mb-5"
           >
             <Anchor className="w-3.5 h-3.5" />
             Now Available
@@ -78,7 +78,7 @@ export function BoatDetail() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4"
+            className="text-4xl md:text-5xl font-black tracking-tight mb-4"
           >
             Boat <span className="text-primary">Detailing</span>
           </motion.h2>
@@ -113,17 +113,19 @@ export function BoatDetail() {
               className="h-full"
             >
               <Card
-                className={`h-full flex flex-col rounded-none border-white/10 bg-background/60 backdrop-blur-sm relative ${
-                  pkg.popular ? "border-primary shadow-[0_0_30px_rgba(4,146,219,0.15)]" : ""
+                className={`h-full flex flex-col rounded-2xl bg-card relative transition-all duration-300 ${
+                  pkg.popular
+                    ? "border-primary border-2 shadow-xl shadow-primary/10"
+                    : "border-border shadow-sm hover:shadow-lg"
                 }`}
               >
                 {pkg.popular && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 py-1 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-primary/30 whitespace-nowrap">
                     Most Common
                   </div>
                 )}
 
-                <CardHeader className="text-center pb-6 pt-10 border-b border-white/5">
+                <CardHeader className="text-center pb-6 pt-10 border-b border-border">
                   <div className="mx-auto mb-4 w-14 h-14 flex items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/20">
                     <pkg.icon className="w-7 h-7 text-primary" />
                   </div>
@@ -144,7 +146,7 @@ export function BoatDetail() {
                     {pkg.features.map((f, i) => (
                       <li key={i} className="flex items-start text-sm">
                         <Check className="w-4 h-4 text-primary mr-3 shrink-0 mt-0.5" />
-                        <span className="text-gray-300">{f}</span>
+                        <span className="text-foreground/80">{f}</span>
                       </li>
                     ))}
                   </ul>
@@ -152,7 +154,7 @@ export function BoatDetail() {
 
                 <CardFooter>
                   <Button
-                    className="w-full rounded-none h-12 font-bold uppercase tracking-wider"
+                    className="w-full rounded-full h-12 font-bold uppercase tracking-wider"
                     variant={pkg.popular ? "default" : "outline"}
                     onClick={() => window.open(BOAT_BOOKING_LINK, "_blank")}
                   >

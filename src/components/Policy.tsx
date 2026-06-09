@@ -77,7 +77,7 @@ function PolicyItem({ section, index }: { section: typeof sections[0]; index: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05 }}
-      className="border border-white/10 bg-background/40"
+      className="border border-border bg-card shadow-sm rounded-xl overflow-hidden"
     >
       <button
         onClick={() => setOpen(!open)}
@@ -85,7 +85,7 @@ function PolicyItem({ section, index }: { section: typeof sections[0]; index: nu
       >
         <div className="flex items-center gap-3">
           <div className="shrink-0">{section.icon}</div>
-          <span className="font-bold uppercase tracking-wide text-sm text-white group-hover:text-primary transition-colors">
+          <span className="font-bold uppercase tracking-wide text-sm text-foreground group-hover:text-primary transition-colors">
             {section.title}
           </span>
         </div>
@@ -103,7 +103,7 @@ function PolicyItem({ section, index }: { section: typeof sections[0]; index: nu
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-5 border-t border-white/5 pt-4 space-y-3">
+            <div className="px-6 pb-5 border-t border-border pt-4 space-y-3">
               {section.highlight && (
                 <div className="bg-primary/10 border border-primary/20 px-4 py-3 text-sm text-primary font-semibold leading-snug">
                   {section.highlight}
@@ -111,7 +111,7 @@ function PolicyItem({ section, index }: { section: typeof sections[0]; index: nu
               )}
               <ul className="space-y-2">
                 {section.items.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
+                  <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
                     <span className="w-1 h-1 rounded-full bg-primary shrink-0 mt-2" />
                     {item}
                   </li>
@@ -127,7 +127,7 @@ function PolicyItem({ section, index }: { section: typeof sections[0]; index: nu
 
 export function Policy() {
   return (
-    <section id="policy" className="py-24 bg-card border-y border-white/5">
+    <section id="policy" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
@@ -143,7 +143,7 @@ export function Policy() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4"
+              className="text-4xl md:text-5xl font-black tracking-tight mb-4"
             >
               Service <span className="text-primary">Policy</span>
             </motion.h2>

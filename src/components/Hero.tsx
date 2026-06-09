@@ -1,25 +1,28 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image & Overlay */}
+    <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-ink">
+      {/* Background Image & Overlays */}
       <div className="absolute inset-0 z-0">
         <img
           src="/images/hero.webp"
-          alt="Gleaming sports car professionally detailed"
+          alt="Gleaming car professionally detailed to a showroom shine"
           className="w-full h-full object-cover"
           fetchPriority="high"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-black/60 bg-gradient-to-t from-background via-background/80 to-transparent" />
+        {/* Dark scrim for text legibility + fade into the white section below */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/70" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center text-center">
+      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center text-center pt-24 pb-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -30,25 +33,28 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block border border-primary/40 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 mb-6"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest px-4 py-2 mb-6"
           >
-            Mobile & Drop-Off Detailing
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            Car &amp; Boat Detailing · Waterloo, WI
           </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-[1.05] text-balance">
-            SHOWROOM SHINE,
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-[1.04] text-balance">
+            Showroom shine,
             <br className="hidden sm:block" />{" "}
-            <span className="text-primary">DELIVERED.</span>
+            <span className="text-primary">delivered to you.</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
-            Premium mobile and drop-off detailing for cars and boats. Meticulous care, professional products, and a flawless finish without you lifting a finger.
+          <p className="text-lg md:text-xl text-gray-200 mb-9 max-w-2xl mx-auto font-light">
+            Premium mobile &amp; drop-off detailing for cars and boats. Meticulous
+            care, professional products, and a flawless finish — without you lifting
+            a finger.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button
               size="lg"
-              className="w-full sm:w-auto text-lg h-14 px-8 font-semibold rounded-none tracking-wide uppercase shadow-[0_0_20px_rgba(4,146,219,0.4)] hover:shadow-[0_0_30px_rgba(4,146,219,0.6)] transition-all"
+              className="w-full sm:w-auto text-base h-14 px-8 font-bold rounded-full tracking-wide uppercase shadow-lg shadow-primary/40 hover:shadow-xl hover:shadow-primary/50 transition-all"
               onClick={() => window.open(siteConfig.booking.dropOff, "_blank")}
               data-testid="hero-book-btn"
             >
@@ -57,7 +63,7 @@ export function Hero() {
             <Button
               size="lg"
               variant="outline"
-              className="w-full sm:w-auto text-lg h-14 px-8 font-semibold rounded-none tracking-wide uppercase bg-transparent text-white border-white/30 hover:bg-white/10"
+              className="w-full sm:w-auto text-base h-14 px-8 font-bold rounded-full tracking-wide uppercase bg-white/5 text-white border-white/30 hover:bg-white/15 hover:text-white"
               onClick={() =>
                 document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })
               }
@@ -66,17 +72,18 @@ export function Hero() {
               View Services
             </Button>
           </div>
+
+          {/* Trust line */}
+          <div className="mt-8 flex items-center justify-center gap-2 text-white/80 text-sm">
+            <span className="flex">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              ))}
+            </span>
+            <span className="font-medium">Locally owned &amp; fully insured</span>
+          </div>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-      >
-        <div className="w-[2px] h-12 bg-gradient-to-b from-primary to-transparent" />
-      </motion.div>
     </section>
   );
 }

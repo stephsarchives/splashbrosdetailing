@@ -49,7 +49,7 @@ function FAQItem({ faq, index }: { faq: { q: string; a: string }; index: number 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.04 }}
-      className="border-b border-white/10"
+      className="border-b border-border"
     >
       <button
         onClick={() => setOpen(!open)}
@@ -81,7 +81,7 @@ function FAQItem({ faq, index }: { faq: { q: string; a: string }; index: number 
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-24 bg-background">
+    <section id="faq" className="py-24 bg-muted/40">
       <div className="container mx-auto px-4 max-w-3xl">
         <div className="text-center mb-14">
           <motion.p
@@ -96,7 +96,7 @@ export function FAQ() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black uppercase tracking-tight"
+            className="text-4xl md:text-5xl font-black tracking-tight"
           >
             Frequently <span className="text-primary">Asked</span>
           </motion.h2>

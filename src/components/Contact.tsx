@@ -9,8 +9,14 @@ const MOBILE_LINK = siteConfig.booking.mobile;
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 bg-card border-t border-white/5">
-      <div className="container mx-auto px-4 max-w-3xl text-center">
+    <section
+      id="contact"
+      className="relative py-24 bg-ink text-ink-foreground overflow-hidden"
+    >
+      {/* Bold accent glow */}
+      <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] bg-primary/15 blur-[140px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -23,18 +29,19 @@ export function Contact() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4"
+          className="text-4xl md:text-6xl font-black tracking-tight mb-4"
         >
-          Get In <span className="text-primary">Touch</span>
+          Let's get your ride <span className="text-primary">spotless.</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-muted-foreground text-lg mb-10"
+          className="text-ink-muted text-lg mb-10 max-w-xl mx-auto"
         >
-          Book online in minutes or reach out directly — we're happy to answer any questions before you commit.
+          Book online in minutes, or reach out directly — we're happy to answer any
+          questions before you commit.
         </motion.p>
 
         <motion.div
@@ -42,11 +49,11 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+          className="flex flex-col sm:flex-row gap-3 justify-center mb-12"
         >
           <Button
             size="lg"
-            className="rounded-none h-14 px-8 text-base font-bold uppercase tracking-wider"
+            className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider shadow-lg shadow-primary/40"
             onClick={() => window.open(DROP_OFF_LINK, "_blank")}
           >
             <MapPin className="w-4 h-4 mr-2" />
@@ -55,7 +62,7 @@ export function Contact() {
           <Button
             size="lg"
             variant="outline"
-            className="rounded-none h-14 px-8 text-base font-bold uppercase tracking-wider"
+            className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider bg-transparent text-white border-white/30 hover:bg-white/10 hover:text-white"
             onClick={() => window.open(MOBILE_LINK, "_blank")}
           >
             <Car className="w-4 h-4 mr-2" />
@@ -68,14 +75,14 @@ export function Contact() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted-foreground"
+          className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-ink-muted"
         >
           <a
-            href="tel:6029350547"
-            className="flex items-center gap-2 hover:text-primary transition-colors font-semibold"
+            href={siteConfig.phoneHref}
+            className="flex items-center gap-2 hover:text-white transition-colors font-semibold"
           >
             <Phone className="w-4 h-4 text-primary" />
-            602-935-0547
+            {siteConfig.phoneDisplay}
           </a>
           <span className="hidden sm:block text-white/20">|</span>
           <span className="flex items-center gap-2">

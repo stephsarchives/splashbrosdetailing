@@ -104,14 +104,14 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: Math.min(index * 0.07, 0.5) }}
-      className="bg-background border border-white/5 p-7 flex flex-col gap-3"
+      className="bg-card border border-border shadow-sm rounded-2xl p-7 flex flex-col gap-3"
     >
       <StarRating value={review.rating} readonly size="sm" />
-      <p className="text-gray-300 italic text-base leading-relaxed flex-1">
+      <p className="text-foreground/80 italic text-base leading-relaxed flex-1">
         "{review.comment}"
       </p>
-      <div className="pt-3 border-t border-white/5">
-        <p className="font-bold text-white uppercase tracking-wide text-sm">
+      <div className="pt-3 border-t border-border">
+        <p className="font-bold text-foreground uppercase tracking-wide text-sm">
           {review.name}
         </p>
         {review.vehicle && (
@@ -207,7 +207,7 @@ export function Reviews() {
   }
 
   return (
-    <section id="reviews" className="py-24 bg-card border-y border-white/5 relative">
+    <section id="reviews" className="py-24 bg-background relative overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-4 max-w-6xl relative z-10">
@@ -225,7 +225,7 @@ export function Reviews() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-6"
+            className="text-4xl md:text-5xl font-black tracking-tight mb-6"
           >
             What People <span className="text-primary">Say</span>
           </motion.h2>
@@ -276,7 +276,7 @@ export function Reviews() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 onSubmit={handleSubmit}
-                className="max-w-lg mx-auto bg-background border border-white/10 p-8 text-left space-y-5"
+                className="max-w-lg mx-auto bg-card border border-border shadow-sm rounded-2xl p-8 text-left space-y-5"
               >
                 <h3 className="text-lg font-bold uppercase tracking-wide mb-2">
                   Leave a Review
@@ -290,7 +290,7 @@ export function Reviews() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John D."
-                    className="rounded-none h-11 bg-card border-white/10 focus-visible:ring-primary"
+                    className="rounded-lg h-11 bg-background border-border focus-visible:ring-primary"
                     maxLength={60}
                   />
                 </div>
@@ -310,7 +310,7 @@ export function Reviews() {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Tell others about your experience…"
-                    className="rounded-none min-h-[100px] bg-card border-white/10 focus-visible:ring-primary"
+                    className="rounded-lg min-h-[100px] bg-background border-border focus-visible:ring-primary"
                     maxLength={500}
                   />
                 </div>
@@ -323,14 +323,14 @@ export function Reviews() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-none h-11 flex-1 font-bold uppercase tracking-wider"
+                    className="rounded-full h-11 flex-1 font-bold uppercase tracking-wider"
                   >
                     {submitting ? "Submitting…" : "Submit Review"}
                   </Button>
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-none h-11 font-bold uppercase tracking-wider"
+                    className="rounded-full h-11 font-bold uppercase tracking-wider"
                     onClick={() => {
                       setShowForm(false);
                       setFormError("");
@@ -352,7 +352,7 @@ export function Reviews() {
                 <Button
                   onClick={() => setShowForm(true)}
                   variant="outline"
-                  className="rounded-none h-12 px-8 font-bold uppercase tracking-wider border-primary text-primary hover:bg-primary hover:text-white"
+                  className="rounded-full h-12 px-8 font-bold uppercase tracking-wider border-primary text-primary hover:bg-primary hover:text-white"
                 >
                   Write a Review
                 </Button>

@@ -36,7 +36,7 @@ export function WhyChooseUs() {
             viewport={{ once: true }}
             className="lg:w-1/2"
           >
-            <h2 className="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
               Why Choose <br/><span className="text-primary">Splash Bros</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
@@ -46,11 +46,11 @@ export function WhyChooseUs() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {features.map((feature, idx) => (
                 <div key={idx} className="flex gap-4">
-                  <div className="mt-1 flex-shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                     {feature.icon}
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold uppercase tracking-wide mb-2">{feature.title}</h4>
+                    <h4 className="text-lg font-bold tracking-tight mb-1.5">{feature.title}</h4>
                     <p className="text-sm text-muted-foreground">{feature.desc}</p>
                   </div>
                 </div>

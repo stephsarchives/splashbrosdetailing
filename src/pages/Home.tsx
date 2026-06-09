@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone, CalendarCheck } from "lucide-react";
 import { Hero } from "@/components/Hero";
@@ -29,35 +29,60 @@ const BOOKING_LINK = siteConfig.booking.dropOff;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
 
+  // The header sits over the dark hero at the top (light text), then turns into
+  // a solid white bar once you scroll into the light content (dark text).
+  const onHero = !scrolled && !menuOpen;
+
   return (
-    <main className="min-h-screen bg-background text-foreground dark">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation / Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+          onHero
+            ? "bg-transparent border-b border-transparent"
+            : "bg-white/90 backdrop-blur-md border-b border-border shadow-sm"
+        }`}
+      >
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="text-xl md:text-2xl font-black tracking-tight uppercase">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className={`text-xl md:text-2xl font-black tracking-tight uppercase ${
+              onHero ? "text-white" : "text-foreground"
+            }`}
+          >
             SPLASH <span className="text-primary">BROS</span>
-          </div>
+          </button>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className="hover:text-white transition-colors"
+                className={`transition-colors hover:text-primary ${
+                  onHero ? "text-white/80" : "text-muted-foreground"
+                }`}
               >
                 {link.label}
               </button>
             ))}
             <button
               onClick={() => window.open(BOOKING_LINK, "_blank")}
-              className="text-primary hover:text-white transition-colors"
+              className="bg-primary text-primary-foreground px-5 py-2.5 rounded-full hover:bg-primary/90 transition-colors shadow-sm shadow-primary/30"
             >
               Book Now
             </button>
@@ -65,9 +90,10 @@ export default function Home() {
 
           {/* Mobile: hamburger */}
           <button
-            className="md:hidden text-white p-2"
+            className={`md:hidden p-2 ${onHero ? "text-white" : "text-foreground"}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -81,21 +107,21 @@ export default function Home() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden overflow-hidden bg-background border-t border-white/5"
+              className="md:hidden overflow-hidden bg-white border-t border-border"
             >
               <nav className="flex flex-col px-6 py-4 gap-1">
                 {navLinks.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollTo(link.id)}
-                    className="text-left text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-white transition-colors py-3 border-b border-white/5"
+                    className="text-left text-sm font-bold uppercase tracking-wider text-foreground hover:text-primary transition-colors py-3 border-b border-border"
                   >
                     {link.label}
                   </button>
                 ))}
                 <button
                   onClick={() => { window.open(BOOKING_LINK, "_blank"); setMenuOpen(false); }}
-                  className="text-left text-sm font-bold uppercase tracking-wider text-primary hover:text-white transition-colors py-3"
+                  className="mt-3 text-center text-sm font-bold uppercase tracking-wider bg-primary text-primary-foreground rounded-full py-3"
                 >
                   Book Now
                 </button>
@@ -121,21 +147,21 @@ export default function Home() {
       <Footer />
 
       {/* Spacer so the sticky mobile bar never covers footer content */}
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <div className="h-20 md:hidden" aria-hidden="true" />
 
       {/* Sticky mobile call-to-action bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-md border-t border-white/10 px-3 py-2.5 flex gap-2">
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-3 py-2.5 flex gap-2">
         <a
-          href="tel:6029350547"
-          className="flex items-center justify-center gap-2 px-4 h-12 border border-white/20 text-white text-sm font-bold uppercase tracking-wider"
+          href={siteConfig.phoneHref}
+          className="flex items-center justify-center gap-2 px-4 h-12 rounded-full border border-border text-foreground text-sm font-bold uppercase tracking-wider"
           aria-label="Call Splash Bros Detailing"
         >
-          <Phone className="w-4 h-4" />
+          <Phone className="w-4 h-4 text-primary" />
           Call
         </a>
         <button
           onClick={() => window.open(BOOKING_LINK, "_blank")}
-          className="flex-1 flex items-center justify-center gap-2 h-12 bg-primary text-white text-sm font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(4,146,219,0.4)]"
+          className="flex-1 flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground text-sm font-bold uppercase tracking-wider shadow-lg shadow-primary/30"
           data-testid="sticky-book-btn"
         >
           <CalendarCheck className="w-4 h-4" />

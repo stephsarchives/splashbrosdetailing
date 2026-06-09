@@ -42,7 +42,7 @@ export function FeaturedWork() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4"
+            className="text-4xl md:text-5xl font-black tracking-tight mb-4"
           >
             The Splash Bros <span className="text-primary">Standard</span>
           </motion.h2>
@@ -66,7 +66,7 @@ export function FeaturedWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className={`group relative overflow-hidden bg-card ${shot.className}`}
+              className={`group relative overflow-hidden rounded-2xl shadow-sm bg-card ${shot.className}`}
             >
               <img
                 src={shot.src}

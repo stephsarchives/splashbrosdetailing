@@ -21,7 +21,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="py-24 bg-card border-y border-white/5 relative overflow-hidden">
+    <section className="py-24 bg-muted/40 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <motion.h2 
@@ -49,10 +49,10 @@ export function HowItWorks() {
                 <div className="hidden md:block absolute top-12 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-primary/50 to-transparent"></div>
               )}
               
-              <div className="w-24 h-24 rounded-full bg-background border border-primary/30 flex items-center justify-center text-4xl font-black text-primary mb-6 shadow-[0_0_15px_rgba(4,146,219,0.2)]">
+              <div className="w-24 h-24 rounded-full bg-white border-2 border-primary/20 flex items-center justify-center text-4xl font-black text-primary mb-6 shadow-md">
                 {step.num}
               </div>
-              <h3 className="text-2xl font-bold uppercase tracking-wide mb-3">{step.title}</h3>
+              <h3 className="text-2xl font-bold tracking-tight mb-3">{step.title}</h3>
               <p className="text-muted-foreground">{step.desc}</p>
             </motion.div>
           ))}
