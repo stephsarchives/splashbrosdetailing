@@ -4,6 +4,8 @@ import { Check, Anchor, Sailboat, Ship, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
+import boatExterior from "../assets/gallery/boat-exterior-1.webp";
+import boatInterior from "../assets/gallery/boat-interior.webp";
 
 const BOAT_BOOKING_LINK = siteConfig.booking.boat;
 
@@ -101,6 +103,46 @@ export function BoatDetail() {
             A $25 deposit is required to secure your appointment.
           </motion.p>
         </div>
+
+        {/* Boat feature imagery */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto mb-16"
+        >
+          <figure className="relative sm:col-span-2 overflow-hidden rounded-2xl shadow-lg aspect-[16/10]">
+            <img
+              src={boatExterior}
+              alt="Freshly detailed red pontoon boat with a clean, glossy finish"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 p-5 md:p-6">
+              <p className="text-white font-black text-xl md:text-2xl tracking-tight leading-tight">
+                Pontoons, bowriders &amp; more
+              </p>
+              <p className="text-white/75 text-sm mt-1">
+                The same showroom-level care we give cars — on the water.
+              </p>
+            </figcaption>
+          </figure>
+          <figure className="relative overflow-hidden rounded-2xl shadow-lg aspect-[16/10] sm:aspect-auto">
+            <img
+              src={boatInterior}
+              alt="Detailed boat interior with clean, conditioned seating"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 p-4 text-white text-sm font-bold uppercase tracking-wider">
+              Interiors too
+            </figcaption>
+          </figure>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {boatPackages.map((pkg, idx) => (
