@@ -9,7 +9,7 @@
 export const siteConfig = {
   name: "Splash Bros Detailing",
   // Your live domain, no trailing slash. Used for canonical URL + SEO.
-  url: "https://splashbrosdetailing.com",
+  url: "https://www.splashbrosdetail.com",
 
   phoneDisplay: "602-935-0547",
   phoneHref: "tel:6029350547",
