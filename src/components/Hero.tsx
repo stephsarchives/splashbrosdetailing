@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-ink">
+    <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-ink pt-32 pb-12">
       {/* Background Image & Overlays */}
       <div className="absolute inset-0 z-0">
         <img
@@ -22,7 +22,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center text-center pt-24 pb-16">
+      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}

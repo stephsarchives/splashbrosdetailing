@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone, CalendarCheck } from "lucide-react";
+import { Menu, X, Phone, CalendarCheck, Sun } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
@@ -26,6 +26,7 @@ const navLinks = [
 ];
 
 const BOOKING_LINK = siteConfig.booking.dropOff;
+const sale = siteConfig.sale;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,9 +50,24 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      {/* Sale announcement bar */}
+      {sale.active && (
+        <button
+          onClick={() => window.open(BOOKING_LINK, "_blank")}
+          className="fixed top-0 inset-x-0 z-[60] h-10 w-full bg-gradient-to-r from-primary via-sky-500 to-primary text-white flex items-center justify-center gap-2 px-4 text-center hover:brightness-110 transition"
+          aria-label={`${sale.label}: ${sale.blurb}. ${sale.cta}`}
+        >
+          <Sun className="w-4 h-4 shrink-0 animate-pulse" />
+          <span className="text-[11px] sm:text-sm font-bold uppercase tracking-wide truncate">
+            <span className="font-black">{sale.label}</span> — {sale.blurb} ·{" "}
+            <span className="underline underline-offset-2">{sale.cta}</span>
+          </span>
+        </button>
+      )}
+
       {/* Navigation / Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        className={`fixed ${sale.active ? "top-10" : "top-0"} left-0 right-0 z-50 transition-colors duration-300 ${
           onHero
             ? "bg-transparent border-b border-transparent"
             : "bg-white/90 backdrop-blur-md border-b border-border shadow-sm"

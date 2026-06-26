@@ -4,10 +4,12 @@ import { Check, Anchor, Sailboat, Ship, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
+import { regularPrice } from "@/lib/utils";
 import boatExterior from "../assets/gallery/boat-exterior-1.webp";
 import boatInterior from "../assets/gallery/boat-interior.webp";
 
 const BOAT_BOOKING_LINK = siteConfig.booking.boat;
+const sale = siteConfig.sale;
 
 const boatPackages: {
   size: string;
@@ -175,9 +177,19 @@ export function BoatDetail() {
                     {pkg.size}
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-1">{pkg.length}</p>
-                  <div className="mt-5">
-                    <span className="text-5xl font-black">{pkg.price}</span>
+                  <div className="mt-5 flex items-end justify-center gap-2">
+                    {sale.active && (
+                      <span className="text-2xl font-bold text-muted-foreground line-through decoration-destructive/70 decoration-2 pb-1">
+                        {regularPrice(pkg.price, sale.percentOff)}
+                      </span>
+                    )}
+                    <span className="text-5xl font-black text-primary">{pkg.price}</span>
                   </div>
+                  {sale.active && (
+                    <p className="text-xs font-black text-primary uppercase tracking-wide mt-1">
+                      {sale.label} · save {sale.percentOff}%
+                    </p>
+                  )}
                   <p className="text-xs text-muted-foreground mt-2 italic">
                     Price may vary based on condition
                   </p>

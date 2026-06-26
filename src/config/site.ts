@@ -38,6 +38,18 @@ export const siteConfig = {
     boat: "https://cal.com/stephen-davis-tcn1d6/boat-detailing",
     boatDeposit: "https://buy.stripe.com/cNi7sEgbLe0Q7015Py3oA00",
   },
+
+  // ── Promotion ──────────────────────────────────────────────────────────────
+  // Set active:false to turn the whole sale off everywhere (banner + crossed-out
+  // prices). percentOff drives the "regular" (was) price shown struck through —
+  // keep it to a discount you'd genuinely honor so the sale is legit.
+  sale: {
+    active: true,
+    label: "Summer Sale",
+    percentOff: 20,
+    blurb: "20% OFF every car & boat detail",
+    cta: "Limited time — book now",
+  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;

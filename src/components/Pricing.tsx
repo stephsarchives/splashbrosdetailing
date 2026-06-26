@@ -4,6 +4,9 @@ import { Check, MapPin, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
+import { regularPrice } from "@/lib/utils";
+
+const sale = siteConfig.sale;
 
 const pricingPlans = [
   {
@@ -78,6 +81,16 @@ export function Pricing() {
     <section id="pricing" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
+          {sale.active && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-xs font-black uppercase tracking-widest mb-4 shadow-md shadow-primary/30"
+            >
+              ☀ {sale.label} — {sale.percentOff}% Off
+            </motion.div>
+          )}
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -189,16 +202,28 @@ export function Pricing() {
                   </CardTitle>
                   <div className="mt-4 mb-1">
                     <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1">Starting at</p>
-                    <motion.span
-                      key={serviceType + plan.name}
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-5xl font-black"
-                    >
-                      {serviceType === "mobile" ? plan.mobilePrice : plan.basePrice}
-                    </motion.span>
+                    <div className="flex items-end justify-center gap-2">
+                      {sale.active && (
+                        <span className="text-2xl font-bold text-muted-foreground line-through decoration-destructive/70 decoration-2 pb-1">
+                          {regularPrice(serviceType === "mobile" ? plan.mobilePrice : plan.basePrice, sale.percentOff)}
+                        </span>
+                      )}
+                      <motion.span
+                        key={serviceType + plan.name}
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="text-5xl font-black text-primary"
+                      >
+                        {serviceType === "mobile" ? plan.mobilePrice : plan.basePrice}
+                      </motion.span>
+                    </div>
                   </div>
+                  {sale.active && (
+                    <p className="text-xs font-black text-primary uppercase tracking-wide">
+                      You save {sale.percentOff}%
+                    </p>
+                  )}
                   {serviceType === "mobile" && (
                     <p className="text-xs text-primary/80 font-semibold">incl. $20 mobile fee</p>
                   )}
