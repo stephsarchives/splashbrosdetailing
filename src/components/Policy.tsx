@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Clock, Calendar, CloudRain, DollarSign, Droplets, Star, XCircle } from "lucide-react";
+import { ChevronDown, Clock, Calendar, CloudRain, DollarSign, Droplets, Star, XCircle, ShieldAlert } from "lucide-react";
 
 const sections = [
   {
@@ -55,6 +55,17 @@ const sections = [
       "All prices shown are starting estimates",
       "Final price may vary based on vehicle size and condition",
       "Additional charges may apply for excessive dirt, pet hair, or heavy staining",
+    ],
+  },
+  {
+    icon: <ShieldAlert className="w-5 h-5 text-primary" />,
+    title: "Liability & Damages",
+    highlight: "By booking a service, you acknowledge and agree that Splash Bros Detailing is not responsible for any damage, loss, or issues arising before, during, or after the service.",
+    items: [
+      "We treat every vehicle with the utmost care, but we are not liable for pre-existing damage, defects, excessive wear, or previously compromised paint, trim, glass, or components",
+      "Aftermarket parts, loose or worn trim, emblems, decals, seals, and fragile or improperly installed items may be affected during normal cleaning and are not our responsibility",
+      "Please remove all personal belongings before your appointment — we are not responsible for lost, damaged, or forgotten items left in the vehicle",
+      "If you have concerns about a specific area of your vehicle, please let us know before we begin",
     ],
   },
   {
