@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Clock, Calendar, CloudRain, DollarSign, Droplets, Star, XCircle, ShieldAlert } from "lucide-react";
+import { ChevronDown, Clock, Calendar, CloudRain, DollarSign, Droplets, Star, XCircle, ShieldAlert, PackageOpen } from "lucide-react";
 
 const sections = [
   {
@@ -10,6 +10,17 @@ const sections = [
       "All services are by appointment only",
       "Please be available and ready at your scheduled time",
       "We recommend booking in advance as availability may be limited",
+    ],
+  },
+  {
+    icon: <PackageOpen className="w-5 h-5 text-primary" />,
+    title: "Before Your Appointment — Empty Your Vehicle",
+    highlight: "Please remove ALL personal items from your vehicle before your appointment — including the center console, glovebox, cupholders, door pockets, seats, back seat, floor, and trunk.",
+    items: [
+      "For interior details, the vehicle must be completely emptied so we can clean every surface thoroughly",
+      "Check the center console, glovebox, cupholders, door pockets, under and between the seats, the back seat, and the trunk",
+      "Items left behind may cause those areas to be skipped, and can limit the final result",
+      "We are not responsible for any personal belongings left in the vehicle (see Liability & Damages)",
     ],
   },
   {
