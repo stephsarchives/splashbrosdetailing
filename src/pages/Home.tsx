@@ -9,6 +9,7 @@ import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Gallery } from "@/components/Gallery";
 import { Pricing } from "@/components/Pricing";
+import { AddOns } from "@/components/AddOns";
 import { BoatDetail } from "@/components/BoatDetail";
 import { Reviews } from "@/components/Reviews";
 import { FAQ } from "@/components/FAQ";
@@ -155,6 +156,7 @@ export default function Home() {
       <FeaturedWork />
       <Gallery />
       <Pricing />
+      <AddOns />
       <BoatDetail />
       <Reviews />
       <FAQ />
