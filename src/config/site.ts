@@ -44,7 +44,7 @@ export const siteConfig = {
   // prices). percentOff drives the "regular" (was) price shown struck through —
   // keep it to a discount you'd genuinely honor so the sale is legit.
   sale: {
-    active: true,
+    active: false,
     label: "Summer Sale",
     percentOff: 20,
     blurb: "20% OFF every car & boat detail",
