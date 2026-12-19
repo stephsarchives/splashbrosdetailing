@@ -11,7 +11,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What's the difference between Drop-Off and Mobile?",
-    a: "Drop-Off means you bring your vehicle to us — the more affordable option. Mobile means we come to your home or workplace, with a $20 travel fee added at completion.",
+    a: "Drop-Off means you bring your vehicle to us — the more affordable option. Mobile means we come to your home or workplace, with a small travel fee added at completion. We serve Waterloo, WI and the Buckeye / Phoenix, AZ area.",
   },
   {
     q: "Do I need to be home during mobile service?",
@@ -77,12 +77,19 @@ function buildLocalBusiness() {
       longitude: c.longitude,
     };
   }
-  if (c.city) {
-    // Mobile detailing covers Waterloo + nearby Jefferson County towns.
-    data.areaServed = [c.city, "Marshall", "Lake Mills", "Watertown", "Jefferson"].map(
-      (name) => ({ "@type": "City", name })
-    );
-  }
+  // Serves the Waterloo, WI area + the Buckeye / Phoenix-metro area in Arizona.
+  data.areaServed = [
+    c.city || "Waterloo",
+    "Marshall",
+    "Lake Mills",
+    "Watertown",
+    "Jefferson",
+    "Buckeye",
+    "Goodyear",
+    "Avondale",
+    "Litchfield Park",
+    "Phoenix",
+  ].map((name) => ({ "@type": "City", name }));
   return data;
 }
 

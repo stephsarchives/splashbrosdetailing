@@ -16,8 +16,8 @@ export function Footer() {
             </h3>
             <p className="text-ink-muted max-w-sm">
               Premium mobile &amp; drop-off detailing for cars and boats, serving
-              Waterloo, WI and Jefferson County. We bring the showroom shine to your
-              driveway — or you drop off, we handle the rest.
+              Waterloo, WI and the Buckeye / Phoenix-metro area in Arizona. We bring
+              the showroom shine to your driveway — or you drop off, we handle the rest.
             </p>
           </div>
 
@@ -31,11 +31,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">Service Area</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">Service Areas</h4>
             <ul className="space-y-2 text-ink-muted text-sm">
-              <li>Drop-Off: {siteConfig.dropOffAddress}</li>
-              <li>{siteConfig.city}, {siteConfig.state} {siteConfig.postalCode}</li>
-              <li>Mobile service across Jefferson County</li>
+              <li>WI Drop-Off: {siteConfig.locations.wisconsin.dropOffAddress}</li>
+              <li>AZ Drop-Off: {siteConfig.locations.arizona.dropOffAddress}</li>
+              <li>Mobile service available in both areas</li>
             </ul>
           </div>
 

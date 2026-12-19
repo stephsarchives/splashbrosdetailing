@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: "What's the difference between Drop-Off and Mobile?",
-    a: "Drop-Off means you bring your vehicle to us at W8594 Dunneisen Lane — it's the more affordable option. Mobile means we come directly to your home or workplace. Mobile service includes a $20 travel fee added to your final balance at completion.",
+    a: "Drop-Off means you bring your vehicle to our drop-off location — it's the more affordable option. We serve Waterloo, WI and the Buckeye / Phoenix, AZ area; choose your location at the top of the page to see that area's address and pricing. Mobile means we come directly to your home or workplace, with a small travel fee added to your final balance at completion.",
   },
   {
     q: "Do I need to be home during mobile service?",
