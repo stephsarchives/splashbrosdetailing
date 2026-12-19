@@ -1,10 +1,19 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { useCurrentLocation, bookTarget } from "@/context/LocationContext";
+import { LocationToggle } from "@/components/LocationToggle";
 
 export function Hero() {
+  const loc = useCurrentLocation();
+  const target = bookTarget(loc, "dropOff");
+
+  function handleBook() {
+    if (target.newTab) window.open(target.href, "_blank");
+    else window.location.href = target.href;
+  }
+
   return (
     <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-ink pt-32 pb-12">
       {/* Background Image & Overlays */}
@@ -36,7 +45,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest px-4 py-2 mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Car &amp; Boat Detailing · Waterloo, WI
+            Car &amp; Boat Detailing · {loc.name}
           </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-[1.04] text-balance">
@@ -45,20 +54,33 @@ export function Hero() {
             <span className="text-primary">delivered to you.</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-200 mb-9 max-w-2xl mx-auto font-light">
+          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto font-light">
             Premium mobile &amp; drop-off detailing for cars and boats. Meticulous
             care, professional products, and a flawless finish — without you lifting
             a finger.
           </p>
 
+          {/* Location picker */}
+          <div className="flex flex-col items-center gap-2 mb-8">
+            <p className="text-white/60 text-xs uppercase tracking-widest font-bold">Choose your area</p>
+            <LocationToggle variant="onDark" />
+          </div>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button
               size="lg"
               className="w-full sm:w-auto text-base h-14 px-8 font-bold rounded-full tracking-wide uppercase shadow-lg shadow-primary/40 hover:shadow-xl hover:shadow-primary/50 transition-all"
-              onClick={() => window.open(siteConfig.booking.dropOff, "_blank")}
+              onClick={handleBook}
               data-testid="hero-book-btn"
             >
-              Book Your Detail
+              {target.callToBook ? (
+                <>
+                  <Phone className="w-4 h-4 mr-2" />
+                  Call to Book
+                </>
+              ) : (
+                "Book Your Detail"
+              )}
             </Button>
             <Button
               size="lg"

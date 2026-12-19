@@ -1,20 +1,21 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, Anchor, Sailboat, Ship, type LucideIcon } from "lucide-react";
+import { Check, Anchor, Sailboat, Ship, Phone, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
 import { regularPrice } from "@/lib/utils";
+import { useCurrentLocation, bookTarget } from "@/context/LocationContext";
 import boatExterior from "../assets/gallery/boat-exterior-1.webp";
 import boatInterior from "../assets/gallery/boat-interior.webp";
 
-const BOAT_BOOKING_LINK = siteConfig.booking.boat;
 const sale = siteConfig.sale;
 
+type BoatSize = keyof (typeof siteConfig.locations)["wisconsin"]["boatPrices"];
+
 const boatPackages: {
-  size: string;
+  size: BoatSize;
   length: string;
-  price: string;
   icon: LucideIcon;
   popular?: boolean;
   features: string[];
@@ -22,7 +23,6 @@ const boatPackages: {
   {
     size: "Small",
     length: "Under 18 ft",
-    price: "$200",
     icon: Sailboat,
     features: [
       "Full exterior hand wash",
@@ -35,7 +35,6 @@ const boatPackages: {
   {
     size: "Mid-Size",
     length: "18 – 25 ft",
-    price: "$350",
     icon: Ship,
     popular: true,
     features: [
@@ -50,7 +49,6 @@ const boatPackages: {
   {
     size: "Large",
     length: "25 ft & up",
-    price: "$500",
     icon: Anchor,
     features: [
       "Full exterior hand wash",
@@ -65,6 +63,14 @@ const boatPackages: {
 ];
 
 export function BoatDetail() {
+  const loc = useCurrentLocation();
+  const target = bookTarget(loc, "boat");
+
+  function handleBook() {
+    if (target.newTab) window.open(target.href, "_blank");
+    else window.location.href = target.href;
+  }
+
   return (
     <section id="boats" className="py-24 bg-muted/40">
       <div className="container mx-auto px-4">
@@ -104,6 +110,12 @@ export function BoatDetail() {
           >
             A $25 deposit is required to secure your appointment.
           </motion.p>
+          {loc.comingSoon && (
+            <p className="text-sm text-primary font-semibold mt-2">
+              Boat detailing in {loc.name} is launching soon — call{" "}
+              <a href={loc.phoneHref} className="underline font-bold">{loc.phoneDisplay}</a> to book.
+            </p>
+          )}
         </div>
 
         {/* Boat feature imagery */}
@@ -147,77 +159,87 @@ export function BoatDetail() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {boatPackages.map((pkg, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="h-full"
-            >
-              <Card
-                className={`h-full flex flex-col rounded-2xl bg-card relative transition-all duration-300 ${
-                  pkg.popular
-                    ? "border-primary border-2 shadow-xl shadow-primary/10"
-                    : "border-border shadow-sm hover:shadow-lg"
-                }`}
+          {boatPackages.map((pkg, idx) => {
+            const price = loc.boatPrices[pkg.size];
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="h-full"
               >
-                {pkg.popular && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-primary/30 whitespace-nowrap">
-                    Most Common
-                  </div>
-                )}
-
-                <CardHeader className="text-center pb-6 pt-10 border-b border-border">
-                  <div className="mx-auto mb-4 w-14 h-14 flex items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/20">
-                    <pkg.icon className="w-7 h-7 text-primary" />
-                  </div>
-                  <CardTitle className="text-2xl font-black uppercase tracking-wide">
-                    {pkg.size}
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground mt-1">{pkg.length}</p>
-                  <div className="mt-5 flex items-end justify-center gap-2">
-                    {sale.active && (
-                      <span className="text-2xl font-bold text-muted-foreground line-through decoration-destructive/70 decoration-2 pb-1">
-                        {regularPrice(pkg.price, sale.percentOff)}
-                      </span>
-                    )}
-                    <span className="text-5xl font-black text-primary">{pkg.price}</span>
-                  </div>
-                  {sale.active && (
-                    <p className="text-xs font-black text-primary uppercase tracking-wide mt-1">
-                      {sale.label} · save {sale.percentOff}%
-                    </p>
+                <Card
+                  className={`h-full flex flex-col rounded-2xl bg-card relative transition-all duration-300 ${
+                    pkg.popular
+                      ? "border-primary border-2 shadow-xl shadow-primary/10"
+                      : "border-border shadow-sm hover:shadow-lg"
+                  }`}
+                >
+                  {pkg.popular && (
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground px-4 py-1 text-xs font-bold uppercase tracking-wider rounded-full shadow-md shadow-primary/30 whitespace-nowrap">
+                      Most Common
+                    </div>
                   )}
-                  <p className="text-xs text-muted-foreground mt-2 italic">
-                    Price may vary based on condition
-                  </p>
-                </CardHeader>
 
-                <CardContent className="flex-1 pt-6">
-                  <ul className="space-y-3">
-                    {pkg.features.map((f, i) => (
-                      <li key={i} className="flex items-start text-sm">
-                        <Check className="w-4 h-4 text-primary mr-3 shrink-0 mt-0.5" />
-                        <span className="text-foreground/80">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
+                  <CardHeader className="text-center pb-6 pt-10 border-b border-border">
+                    <div className="mx-auto mb-4 w-14 h-14 flex items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/20">
+                      <pkg.icon className="w-7 h-7 text-primary" />
+                    </div>
+                    <CardTitle className="text-2xl font-black uppercase tracking-wide">
+                      {pkg.size}
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground mt-1">{pkg.length}</p>
+                    <div className="mt-5 flex items-end justify-center gap-2">
+                      {sale.active && (
+                        <span className="text-2xl font-bold text-muted-foreground line-through decoration-destructive/70 decoration-2 pb-1">
+                          {regularPrice(price, sale.percentOff)}
+                        </span>
+                      )}
+                      <span className="text-5xl font-black text-primary">{price}</span>
+                    </div>
+                    {sale.active && (
+                      <p className="text-xs font-black text-primary uppercase tracking-wide mt-1">
+                        {sale.label} · save {sale.percentOff}%
+                      </p>
+                    )}
+                    <p className="text-xs text-muted-foreground mt-2 italic">
+                      Price may vary based on condition
+                    </p>
+                  </CardHeader>
 
-                <CardFooter>
-                  <Button
-                    className="w-full rounded-full h-12 font-bold uppercase tracking-wider"
-                    variant={pkg.popular ? "default" : "outline"}
-                    onClick={() => window.open(BOAT_BOOKING_LINK, "_blank")}
-                  >
-                    Book Now — $25 Deposit
-                  </Button>
-                </CardFooter>
-              </Card>
-            </motion.div>
-          ))}
+                  <CardContent className="flex-1 pt-6">
+                    <ul className="space-y-3">
+                      {pkg.features.map((f, i) => (
+                        <li key={i} className="flex items-start text-sm">
+                          <Check className="w-4 h-4 text-primary mr-3 shrink-0 mt-0.5" />
+                          <span className="text-foreground/80">{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+
+                  <CardFooter>
+                    <Button
+                      className="w-full rounded-full h-12 font-bold uppercase tracking-wider"
+                      variant={pkg.popular ? "default" : "outline"}
+                      onClick={handleBook}
+                    >
+                      {target.callToBook ? (
+                        <>
+                          <Phone className="w-4 h-4 mr-2" />
+                          Call to Book
+                        </>
+                      ) : (
+                        "Book Now — $25 Deposit"
+                      )}
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
 
         <motion.p
@@ -227,8 +249,8 @@ export function BoatDetail() {
           className="text-center text-sm text-muted-foreground mt-10"
         >
           Have questions about your specific boat?{" "}
-          <a href="tel:6029350547" className="text-primary hover:underline font-semibold">
-            Call or text 602-935-0547
+          <a href={loc.phoneHref} className="text-primary hover:underline font-semibold">
+            Call or text {loc.phoneDisplay}
           </a>{" "}
           before booking.
         </motion.p>

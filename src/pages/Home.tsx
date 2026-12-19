@@ -17,6 +17,7 @@ import { Policy } from "@/components/Policy";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/config/site";
+import { useCurrentLocation, bookTarget } from "@/context/LocationContext";
 
 const navLinks = [
   { label: "Services", id: "services" },
@@ -26,12 +27,18 @@ const navLinks = [
   { label: "Contact", id: "contact" },
 ];
 
-const BOOKING_LINK = siteConfig.booking.dropOff;
 const sale = siteConfig.sale;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const loc = useCurrentLocation();
+  const bookT = bookTarget(loc, "dropOff");
+
+  const handleBook = () => {
+    if (bookT.newTab) window.open(bookT.href, "_blank");
+    else window.location.href = bookT.href;
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -54,7 +61,7 @@ export default function Home() {
       {/* Sale announcement bar */}
       {sale.active && (
         <button
-          onClick={() => window.open(BOOKING_LINK, "_blank")}
+          onClick={handleBook}
           className="fixed top-0 inset-x-0 z-[60] h-10 w-full bg-gradient-to-r from-primary via-sky-500 to-primary text-white flex items-center justify-center gap-2 px-4 text-center hover:brightness-110 transition"
           aria-label={`${sale.label}: ${sale.blurb}. ${sale.cta}`}
         >
@@ -98,7 +105,7 @@ export default function Home() {
               </button>
             ))}
             <button
-              onClick={() => window.open(BOOKING_LINK, "_blank")}
+              onClick={handleBook}
               className="bg-primary text-primary-foreground px-5 py-2.5 rounded-full hover:bg-primary/90 transition-colors shadow-sm shadow-primary/30"
             >
               Book Now
@@ -137,7 +144,7 @@ export default function Home() {
                   </button>
                 ))}
                 <button
-                  onClick={() => { window.open(BOOKING_LINK, "_blank"); setMenuOpen(false); }}
+                  onClick={() => { handleBook(); setMenuOpen(false); }}
                   className="mt-3 text-center text-sm font-bold uppercase tracking-wider bg-primary text-primary-foreground rounded-full py-3"
                 >
                   Book Now
@@ -170,7 +177,7 @@ export default function Home() {
       {/* Sticky mobile call-to-action bar */}
       <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-3 py-2.5 flex gap-2">
         <a
-          href={siteConfig.phoneHref}
+          href={loc.phoneHref}
           className="flex items-center justify-center gap-2 px-4 h-12 rounded-full border border-border text-foreground text-sm font-bold uppercase tracking-wider"
           aria-label="Call Splash Bros Detailing"
         >
@@ -178,12 +185,15 @@ export default function Home() {
           Call
         </a>
         <button
-          onClick={() => window.open(BOOKING_LINK, "_blank")}
+          onClick={handleBook}
           className="flex-1 flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground text-sm font-bold uppercase tracking-wider shadow-lg shadow-primary/30"
           data-testid="sticky-book-btn"
         >
-          <CalendarCheck className="w-4 h-4" />
-          Book Your Detail
+          {bookT.callToBook ? (
+            <><Phone className="w-4 h-4" /> Call to Book — {loc.short}</>
+          ) : (
+            <><CalendarCheck className="w-4 h-4" /> Book Your Detail</>
+          )}
         </button>
       </div>
     </main>

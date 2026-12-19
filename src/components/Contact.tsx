@@ -2,12 +2,14 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Phone, MapPin, Car } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
-
-const DROP_OFF_LINK = siteConfig.booking.dropOff;
-const MOBILE_LINK = siteConfig.booking.mobile;
+import { useCurrentLocation, bookTarget } from "@/context/LocationContext";
+import { LocationToggle } from "@/components/LocationToggle";
 
 export function Contact() {
+  const loc = useCurrentLocation();
+  const dropT = bookTarget(loc, "dropOff");
+  const mobileT = bookTarget(loc, "mobile");
+
   return (
     <section
       id="contact"
@@ -38,11 +40,21 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-ink-muted text-lg mb-10 max-w-xl mx-auto"
+          className="text-ink-muted text-lg mb-8 max-w-xl mx-auto"
         >
           Book online in minutes, or reach out directly — we're happy to answer any
           questions before you commit.
         </motion.p>
+
+        {/* Location picker */}
+        <div className="flex flex-col items-center gap-2 mb-8">
+          <LocationToggle variant="onDark" />
+          {loc.comingSoon && (
+            <p className="text-sm text-primary font-semibold">
+              {loc.name} is launching soon — call {loc.phoneDisplay} to book.
+            </p>
+          )}
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -51,23 +63,36 @@ export function Contact() {
           transition={{ delay: 0.15 }}
           className="flex flex-col sm:flex-row gap-3 justify-center mb-12"
         >
-          <Button
-            size="lg"
-            className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider shadow-lg shadow-primary/40"
-            onClick={() => window.open(DROP_OFF_LINK, "_blank")}
-          >
-            <MapPin className="w-4 h-4 mr-2" />
-            Book Drop-Off
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider bg-transparent text-white border-white/30 hover:bg-white/10 hover:text-white"
-            onClick={() => window.open(MOBILE_LINK, "_blank")}
-          >
-            <Car className="w-4 h-4 mr-2" />
-            Book Mobile
-          </Button>
+          {loc.comingSoon ? (
+            <Button
+              size="lg"
+              className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider shadow-lg shadow-primary/40"
+              onClick={() => { window.location.href = loc.phoneHref; }}
+            >
+              <Phone className="w-4 h-4 mr-2" />
+              Call to Book — {loc.name}
+            </Button>
+          ) : (
+            <>
+              <Button
+                size="lg"
+                className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider shadow-lg shadow-primary/40"
+                onClick={() => window.open(dropT.href, "_blank")}
+              >
+                <MapPin className="w-4 h-4 mr-2" />
+                Book Drop-Off
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full h-14 px-8 text-base font-bold uppercase tracking-wider bg-transparent text-white border-white/30 hover:bg-white/10 hover:text-white"
+                onClick={() => window.open(mobileT.href, "_blank")}
+              >
+                <Car className="w-4 h-4 mr-2" />
+                Book Mobile
+              </Button>
+            </>
+          )}
         </motion.div>
 
         <motion.div
@@ -78,16 +103,16 @@ export function Contact() {
           className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-ink-muted"
         >
           <a
-            href={siteConfig.phoneHref}
+            href={loc.phoneHref}
             className="flex items-center gap-2 hover:text-white transition-colors font-semibold"
           >
             <Phone className="w-4 h-4 text-primary" />
-            {siteConfig.phoneDisplay}
+            {loc.phoneDisplay}
           </a>
           <span className="hidden sm:block text-white/20">|</span>
           <span className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-primary" />
-            Drop-Off: {siteConfig.dropOffAddress}, {siteConfig.city}, {siteConfig.state} {siteConfig.postalCode}
+            Drop-Off: {loc.dropOffAddress}
           </span>
         </motion.div>
       </div>
