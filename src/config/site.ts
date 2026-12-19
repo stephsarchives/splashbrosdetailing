@@ -75,7 +75,7 @@ export const siteConfig = {
       name: "Arizona",
       short: "AZ",
       comingSoon: false,
-      dropOffAddress: "Arizona — address confirmed at booking",
+      dropOffAddress: "3152 S 256th Dr, Buckeye, AZ",
       mobileFee: "$25",
       phoneDisplay: "602-935-0547",
       phoneHref: "tel:6029350547",
