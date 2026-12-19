@@ -74,16 +74,15 @@ export const siteConfig = {
       id: "arizona",
       name: "Arizona",
       short: "AZ",
-      comingSoon: true, // ← placeholder until the Arizona Cal.com is created
-      dropOffAddress: "Phoenix metro, AZ — address TBD",
+      comingSoon: false,
+      dropOffAddress: "Arizona — address confirmed at booking",
       mobileFee: "$25",
       phoneDisplay: "602-935-0547",
       phoneHref: "tel:6029350547",
-      // TODO: replace with the real Arizona Cal.com booking links
       booking: {
-        dropOff: "",
-        mobile: "",
-        boat: "",
+        dropOff: "https://cal.com/stephen-davis-tcn1d6/arizona-car-detailing-drop-off",
+        mobile: "https://cal.com/stephen-davis-tcn1d6/arizona-mobile-detailing",
+        boat: "https://cal.com/stephen-davis-tcn1d6/arizona-boat-detailing",
       },
       // Placeholder "comp" prices (~15% over Wisconsin) — confirm & replace
       carPrices: {
